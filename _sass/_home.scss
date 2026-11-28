@@ -65,7 +65,7 @@
   animation-delay: 0.3s;
 }
 
-.post article > .clearfix > p + p {
+.post article > .clearfix > p ~ p {
   animation-delay: 0.38s;
 }
 
@@ -420,23 +420,15 @@ html[data-theme="dark"] {
   font-size: 1.7rem;
 }
 
-/* Phones and small tablets: the bio's first paragraph comes first, then the outdoor photo,
-   then the rest (below 768px the text column would be too narrow and tall for the photo) */
+/* Phones and small tablets: the outdoor photo floats to the right of the bio's second
+   paragraph and the text wraps around it (below 768px the text column would be too narrow and
+   tall for the two-column layout). The left and bottom margins leave room for the accent block. */
 @media (max-width: 767.98px) {
-  .post article > .clearfix {
-    display: flex;
-    flex-direction: column;
-  }
-
   .post article > .clearfix > .about-side-photo {
-    order: 1;
-    align-self: center;
-    width: 52.8%;
-    margin-top: 0.4rem;
-  }
-
-  .post article > .clearfix > p ~ p {
-    order: 2;
+    float: right;
+    width: 40%;
+    max-width: 40%;
+    margin: 0.35rem 0 1.3rem 1.7rem;
   }
 }
 
