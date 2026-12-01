@@ -27,7 +27,7 @@ function progressBarSetup() {
   if ("max" in document.createElement("progress")) {
     initializeProgressElement();
     $(document).on("scroll", function () {
-      progressBar.attr({ value: getCurrentScrollPosition() });
+      progressBar.attr({ max: getDistanceToScroll(), value: getCurrentScrollPosition() });
     });
     $(window).on("resize", initializeProgressElement);
   } else {
@@ -42,7 +42,8 @@ function progressBarSetup() {
  * how much the user has scrolled from the top
  */
 function getCurrentScrollPosition() {
-  return $(window).scrollTop();
+  const page = document.scrollingElement || document.documentElement;
+  return Math.min(Math.ceil(page.scrollTop), getDistanceToScroll());
 }
 
 function initializeProgressElement() {
@@ -61,7 +62,8 @@ function initializeProgressElement() {
  * This is the distance the user can scroll
  */
 function getDistanceToScroll() {
-  return $(document).height() - $(window).height();
+  const page = document.scrollingElement || document.documentElement;
+  return Math.max(page.scrollHeight - page.clientHeight, 1);
 }
 
 function resizeProgressBar() {
