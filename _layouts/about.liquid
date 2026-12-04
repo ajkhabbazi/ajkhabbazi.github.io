@@ -41,8 +41,8 @@ layout: default
   <article>
     <div class="clearfix home-bio">{{ content }}</div>
 
-    <!-- Research: one number and a lead line, then the three PhD phases on a rail,
-         each card linking to its phase on the research page -->
+    <!-- Research: one number and a lead line, then the four PhD projects,
+         each card linking to its card on the research page -->
     <h2 class="home-section-head" style="margin-top: 2rem;">
       <a href="{{ '/research/' | relative_url }}" class="heading-link">Research</a>
       <a class="home-section-more" href="{{ '/research/' | relative_url }}">Explore all projects<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -58,37 +58,44 @@ layout: default
         <p class="home-research-statement">My PhD research aims to advance the state of the art of practical automation systems for efficient, occupant- and grid-interactive buildings. I&rsquo;m developing and demonstrating scalable algorithms in real buildings, minimizing data and engineering requirements.</p>
       </div>
     </div>
-    <div class="home-phases">
-      <a class="home-phase home-phase--done" href="{{ '/research/' | relative_url }}#phase-1">
-        <span class="home-phase-num" aria-hidden="true">1</span>
-        <span class="home-phase-card">
-          <span class="home-phase-media"><img class="home-phase-img" src="{{ '/assets/img/research/field-demos-fig1.webp' | relative_url }}" alt="" loading="lazy"></span>
-          <span class="home-phase-body">
-            <span class="home-phase-title">Field evidence<i class="fa-solid fa-arrow-right home-phase-arrow" aria-hidden="true"></i></span>
-            <span class="home-phase-text">About 4% of advanced control papers test in a real building. 71% of the tests use potentially unreliable protocols. The other 29% report 15&ndash;22% energy savings.</span>
-            <span class="home-phase-status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Completed</span>
+    <div class="home-projects">
+      <a class="home-project home-project--done" href="{{ '/research/' | relative_url }}#project-field">
+        <span class="home-project-card">
+          <span class="home-project-media"><img class="home-project-img" src="{{ '/assets/img/research/field-demos-fig1.webp' | relative_url }}" alt="" loading="lazy"></span>
+          <span class="home-project-body">
+            <span class="home-project-title">Field evidence<i class="fa-solid fa-arrow-right home-project-arrow" aria-hidden="true"></i></span>
+            <span class="home-project-text">About 4% of advanced control papers test in a real building. 71% of the tests use potentially unreliable protocols. The other 29% report 15&ndash;22% energy savings.</span>
+            <span class="home-project-status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Completed</span>
           </span>
         </span>
       </a>
-      <a class="home-phase" href="{{ '/research/' | relative_url }}#phase-2">
-        <span class="home-phase-num" aria-hidden="true">2</span>
-        <span class="home-phase-card">
-          <span class="home-phase-media"><img class="home-phase-img" src="{{ '/assets/img/research/savings-thumb.webp' | relative_url }}" alt="" loading="lazy"></span>
-          <span class="home-phase-body">
-            <span class="home-phase-title">Savings measurement<i class="fa-solid fa-arrow-right home-phase-arrow" aria-hidden="true"></i></span>
-            <span class="home-phase-text">Tests that control only part of a building overstate energy savings, sometimes several times over, because heat transfer from neighboring zones goes uncounted.</span>
-            <span class="home-phase-status"><span class="home-phase-dot" aria-hidden="true"></span>In progress</span>
+      <a class="home-project" href="{{ '/research/' | relative_url }}#project-savings">
+        <span class="home-project-card">
+          <span class="home-project-media"><img class="home-project-img" src="{{ '/assets/img/research/savings-thumb.webp' | relative_url }}" alt="" loading="lazy"></span>
+          <span class="home-project-body">
+            <span class="home-project-title">Savings measurement<i class="fa-solid fa-arrow-right home-project-arrow" aria-hidden="true"></i></span>
+            <span class="home-project-text">Tests that control only part of a building overstate energy savings, sometimes several times over, because heat transfer from neighboring zones goes uncounted.</span>
+            <span class="home-project-status"><span class="home-project-dot" aria-hidden="true"></span>In progress</span>
           </span>
         </span>
       </a>
-      <a class="home-phase" href="{{ '/research/' | relative_url }}#phase-3">
-        <span class="home-phase-num" aria-hidden="true">3</span>
-        <span class="home-phase-card">
-          <span class="home-phase-media"><img class="home-phase-img" src="{{ '/assets/img/research/campus-thumb.webp' | relative_url }}" alt="" loading="lazy"></span>
-          <span class="home-phase-body">
-            <span class="home-phase-title">Control algorithms<i class="fa-solid fa-arrow-right home-phase-arrow" aria-hidden="true"></i></span>
-            <span class="home-phase-text">Developing learning-based control that needs little data and engineering effort, and testing it on reducing the peak cooling demand of the Purdue campus.</span>
-            <span class="home-phase-status"><span class="home-phase-dot" aria-hidden="true"></span>In progress</span>
+      <a class="home-project" href="{{ '/research/' | relative_url }}#project-sbsim">
+        <span class="home-project-card">
+          <span class="home-project-media"><img class="home-project-img" src="{{ '/assets/img/research/sbsim-floorplan.png' | relative_url }}" alt="" loading="lazy"></span>
+          <span class="home-project-body">
+            <span class="home-project-title">Simulator benchmark<i class="fa-solid fa-arrow-right home-project-arrow" aria-hidden="true"></i></span>
+            <span class="home-project-text">Co-leading a benchmark of how fast control agents train in SBSim versus EnergyPlus.</span>
+            <span class="home-project-status"><span class="home-project-dot" aria-hidden="true"></span>In progress</span>
+          </span>
+        </span>
+      </a>
+      <a class="home-project" href="{{ '/research/' | relative_url }}#project-control">
+        <span class="home-project-card">
+          <span class="home-project-media"><img class="home-project-img" src="{{ '/assets/img/research/campus-thumb.webp' | relative_url }}" alt="" loading="lazy"></span>
+          <span class="home-project-body">
+            <span class="home-project-title">Control algorithms<i class="fa-solid fa-arrow-right home-project-arrow" aria-hidden="true"></i></span>
+            <span class="home-project-text">Developing learning-based control that needs little data and engineering effort, and testing it on reducing the peak cooling demand of the Purdue campus.</span>
+            <span class="home-project-status"><span class="home-project-dot" aria-hidden="true"></span>In progress</span>
           </span>
         </span>
       </a>
@@ -97,10 +104,10 @@ layout: default
          added here, so without scripts (or with reduced motion) the cards simply show. -->
     <script>
       (function () {
-        var row = document.querySelector(".home-phases");
+        var row = document.querySelector(".home-projects");
         if (!row || !("IntersectionObserver" in window)) return;
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        row.classList.add("home-phases--reveal");
+        row.classList.add("home-projects--reveal");
         var observer = new IntersectionObserver(
           function (entries) {
             for (var i = 0; i < entries.length; i++) {

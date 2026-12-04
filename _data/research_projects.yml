@@ -1,11 +1,11 @@
 # Research page card for each value of a paper's `research` field in papers.bib.
 # The publication list links every paper to its card with this label.
 review:
-  label: Phase 1 &middot; Field evidence
-  anchor: phase-1
+  label: Field evidence
+  anchor: project-field
 savings:
-  label: Phase 2 &middot; Savings measurement
-  anchor: phase-2
+  label: Savings measurement
+  anchor: project-savings
 ltc:
   label: Control with almost no commissioning
   anchor: project-ltc

@@ -1,4 +1,4 @@
-/* Research page: expandable phase and project cards, the phase rail, stat tiles, photo band.
+/* Research page: expandable project cards, stat tiles, photo band.
    Plain CSS on purpose (no nesting, no calc) so it survives the deploy minifier. */
 
 html {
@@ -42,7 +42,7 @@ html[data-theme="dark"] {
 }
 
 /* Sections */
-.research-section#phases,
+.research-section#phd,
 .research-section#collaborations,
 .research-section#masters {
   border-top: 0;
@@ -168,7 +168,7 @@ html[data-theme="dark"] .research-section-logo--recolor-dark {
   text-align: center;
 }
 
-/* Expandable cards (phases and other projects) */
+/* Expandable project cards */
 .research-projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -260,7 +260,7 @@ html[data-theme="dark"] .research-section-logo--recolor-dark {
   min-width: 0;
 }
 
-.research-project-phase {
+.research-project-label {
   color: var(--global-theme-color);
   font-size: 0.72rem;
   font-weight: 700;
@@ -338,95 +338,6 @@ html[data-theme="dark"] .research-section-logo--recolor-dark {
   background-color: var(--status-blue);
 }
 
-/* The three phase cards on a rail: numbered circles on a line down the left, green through
-   the completed phase and blue after it, as on the home page */
-.research-rail-row {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-  min-width: 0;
-}
-
-.research-rail-row > .research-project {
-  flex: 1 1 0;
-}
-
-/* Each row draws one piece of the line, down to the next row. The first piece starts at the
-   first circle and the last one ends at the last circle. */
-.research-rail-row::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: -0.75rem;
-  left: 0.9875rem;
-  width: 0.125rem;
-  background-color: var(--status-blue);
-}
-
-.research-rail-row:first-child::before {
-  top: 3.4rem;
-}
-
-.research-rail-row:last-child::before {
-  bottom: auto;
-  height: 3.4rem;
-}
-
-.research-rail-row--done::before {
-  background-color: var(--status-green);
-}
-
-/* The circle sits level with the middle of the closed card */
-.research-rail-num {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex: 0 0 2.1rem;
-  align-items: center;
-  justify-content: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  margin-top: 2.35rem;
-  border-radius: 50%;
-  background-color: var(--status-blue);
-  color: var(--global-bg-color);
-  font-size: 1.1rem;
-  font-weight: 800;
-}
-
-.research-rail-row--done .research-rail-num {
-  background-color: var(--status-green);
-}
-
-.research-rail-num::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  border: 2px solid var(--status-blue);
-  border-radius: 50%;
-  animation: research-rail-ring 1.8s ease-out infinite;
-}
-
-.research-rail-row--done .research-rail-num::after {
-  display: none;
-}
-
-@keyframes research-rail-ring {
-  from {
-    opacity: 0.8;
-    transform: scale(1);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(1.9);
-  }
-}
-
 /* Stat tiles */
 .research-stats {
   display: grid;
@@ -489,7 +400,7 @@ html[data-theme="dark"] .research-section-logo--recolor-dark {
   line-height: 1.3;
 }
 
-/* Phase 3 photo band */
+/* Control algorithms photo band */
 .research-photos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -545,10 +456,6 @@ html[data-theme="dark"] .research-section-logo--recolor-dark {
   .research-project-logos {
     margin-left: 0;
   }
-
-  .research-rail-row {
-    gap: 0.5rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -571,12 +478,7 @@ html[data-theme="dark"] .research-section-logo--recolor-dark {
     transform: none;
   }
 
-  .research-pulse,
-  .research-rail-num::after {
+  .research-pulse {
     animation: none;
-  }
-
-  .research-rail-num::after {
-    display: none;
   }
 }

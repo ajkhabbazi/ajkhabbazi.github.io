@@ -4,7 +4,7 @@
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canObserve = "IntersectionObserver" in window;
 
-  // Open the card a link or the address bar points to, e.g. /research/#phase-2
+  // Open the card a link or the address bar points to, e.g. /research/#project-savings
   function openCard(id, scroll) {
     if (!id) return false;
     var el = document.getElementById(id);
