@@ -1,7 +1,7 @@
 {% comment %}
   Publications section of the home page: filter chips, then the papers by year. Only the
-  papers marked selected={true} in papers.bib show at first; the button at the foot of the
-  panel shows them all (assets/js/publications.js).
+  papers marked selected={true} in papers.bib show at first. A line at the top of the panel says
+  so, and its button and the one at the foot show them all (assets/js/publications.js).
 {% endcomment %}
 {% include bib_search.liquid %}
 
@@ -15,6 +15,14 @@
 </div>
 
 <div class="publications publications--page">
+
+<div class="pub-toggle-row pub-toggle-row--top" hidden>
+  <span class="pub-toggle-note">Selected publications</span>
+  <button class="pub-toggle" type="button" aria-expanded="false">
+    <span class="pub-toggle-label">Show all publications</span>
+    <span class="pub-toggle-caret" aria-hidden="true">&#9662;</span>
+  </button>
+</div>
 
 {% bibliography %}
 

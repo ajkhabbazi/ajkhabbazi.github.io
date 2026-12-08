@@ -1,5 +1,5 @@
 // Publications section: at first only the selected papers (selected={true} in papers.bib), with
-// a button at the foot of the panel for all of them; filters by kind (journal, conference, ...),
+// a button at the top and the foot of the panel for all of them; filters by kind (journal, conference, ...),
 // which show every paper of that kind; and a fade-in. The kind comes from each entry's own
 // label, so new papers need no change here.
 (function () {
@@ -30,11 +30,11 @@
     button.textContent = button.textContent.trim() + " (" + n + ")";
   });
 
-  var toggle = page.querySelector(".pub-toggle");
-  var row = toggle ? toggle.parentNode : null;
-  var label = toggle ? toggle.querySelector(".pub-toggle-label") : null;
+  // Two buttons, one at the top of the panel (after a note on what is showing) and one at the foot
+  var toggles = Array.prototype.slice.call(page.querySelectorAll(".pub-toggle"));
+  var note = page.querySelector(".pub-toggle-note");
   // Fold to the selected papers only when some, but not all, are selected
-  var canFold = toggle && picked.length > 0 && picked.length < items.length;
+  var canFold = toggles.length > 0 && picked.length > 0 && picked.length < items.length;
   var kind = "all";
   var expanded = !canFold;
 
@@ -56,11 +56,15 @@
       if (heading && heading.tagName === "H2") heading.hidden = !any;
     });
 
-    if (!toggle) return;
-    row.hidden = !canFold || kind !== "all";
-    toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
-    toggle.classList.toggle("pub-toggle--open", expanded);
-    label.textContent = expanded ? "Show selected only" : "Show all " + items.length + " publications";
+    toggles.forEach(function (toggle) {
+      toggle.parentNode.hidden = !canFold || kind !== "all";
+      toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      toggle.classList.toggle("pub-toggle--open", expanded);
+      toggle.querySelector(".pub-toggle-label").textContent = expanded
+        ? "Show selected only"
+        : "Show all " + items.length + " publications";
+    });
+    if (note) note.textContent = expanded ? "All " + items.length + " publications" : "Selected publications";
   }
 
   bar.addEventListener("click", function (event) {
@@ -78,14 +82,16 @@
   });
 
   if (canFold) {
-    toggle.addEventListener("click", function () {
-      expanded = !expanded;
-      apply();
-      // Folding up from far down the list would leave the reader below the panel.
-      if (!expanded) {
-        var box = toggle.getBoundingClientRect();
-        if (box.top < 0 || box.bottom > window.innerHeight) toggle.scrollIntoView({ block: "center" });
-      }
+    toggles.forEach(function (toggle) {
+      toggle.addEventListener("click", function () {
+        expanded = !expanded;
+        apply();
+        // Folding up from far down the list would leave the reader below the panel.
+        if (!expanded) {
+          var box = toggle.getBoundingClientRect();
+          if (box.top < 0 || box.bottom > window.innerHeight) toggle.scrollIntoView({ block: "center" });
+        }
+      });
     });
   }
   apply();

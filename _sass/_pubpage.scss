@@ -55,6 +55,23 @@
   padding: 0.2rem 0 0.7rem;
 }
 
+/* The line at the top of the panel: what is showing, then the same button */
+.pub-toggle-row--top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0 0 0.75rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.pub-toggle-note {
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 .pub-toggle {
   display: inline-flex;
   align-items: center;
