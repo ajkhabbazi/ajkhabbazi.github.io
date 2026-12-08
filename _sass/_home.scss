@@ -1,21 +1,15 @@
-/* Home (about) page: research intro and teaser, solid panels for news and publications, smaller footer icons.
+/* Home page, the whole site on one page: section spacing, research intro, smaller footer icons.
    Plain CSS on purpose (no nesting, no calc) so it survives the deploy minifier. */
 
-/* Solid panel so lists stay readable over the site backdrop */
-.home-panel {
-  padding: 1.1rem 1.25rem 0.6rem;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 0.5rem;
-  background-color: var(--global-card-bg-color);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+/* Research, Publications and News, one after another. A top-bar link scrolls a section to just
+   under the fixed bar. */
+.home-section {
+  margin-top: 3rem;
+  scroll-margin-top: 66px;
 }
 
-.home-panel .publications {
-  margin-top: 0;
-}
-
-.home-panel .newsfeed {
-  margin-bottom: 0;
+.post .home-section-title {
+  margin: 0 0 1rem;
 }
 
 /* Link under the short news list */
@@ -186,174 +180,10 @@ html[data-theme="dark"] {
   line-height: 1.55;
 }
 
-/* Research teaser: the four PhD projects, each linking to its card on the research page */
-.home-projects {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.home-project,
-.home-project:hover,
-.home-project:focus {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.7rem;
-  color: var(--global-text-color);
-  text-decoration: none;
-}
-
-.home-project-card {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  align-self: stretch;
-  gap: 0.7rem;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 0.5rem;
-  background-color: var(--global-card-bg-color);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.home-project:hover .home-project-card,
-.home-project:focus .home-project-card {
-  border-color: var(--global-theme-color);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
-  transform: translateY(-4px);
-}
-
-/* Picture on top of each card, cut to about 16:9. White behind it in both themes, like the
-   research page thumbnails, so plots keep their look. The frame clips the zoom on hover. */
-.home-project-media {
-  display: block;
-  overflow: hidden;
-  border-radius: 0.35rem;
-  background-color: #fff;
-}
-
-.home-project-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  padding: 0.2rem;
-  object-fit: contain;
-  transition: transform 0.35s ease;
-}
-
-.home-project:hover .home-project-img,
-.home-project:focus .home-project-img {
-  transform: scale(1.06);
-}
-
-.home-project-body {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 0.3rem;
-  min-width: 0;
-}
-
-.home-project-title {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-/* Arrow beside the title: faint at rest, slides right in the theme color on hover */
-.home-project-arrow {
-  color: var(--global-theme-color);
-  font-size: 0.85rem;
-  opacity: 0.3;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.home-project:hover .home-project-arrow,
-.home-project:focus .home-project-arrow {
-  opacity: 1;
-  transform: translateX(4px);
-}
-
-.home-project-text {
-  font-size: 0.85rem;
-  line-height: 1.35;
-}
-
-/* Status pill at the foot of the card: outlined blue while in progress, solid green when done */
-.home-project-status {
-  display: flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 0.35rem;
-  margin-top: auto;
-  padding: 0.18rem 0.55rem;
-  border: 1px solid var(--status-blue);
-  border-radius: 1rem;
-  color: var(--status-blue);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.home-project--done .home-project-status {
-  border-color: var(--status-green);
-  background-color: var(--status-green);
-  color: var(--global-bg-color);
-}
-
-.home-project-dot {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background-color: var(--status-blue);
-  animation: research-blink 1.4s ease-in-out infinite;
-}
-
-/* Fade-in on scroll. The page script adds --reveal, then is-visible once the row is in view. */
-.home-projects--reveal .home-project {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.home-projects--reveal .home-project:nth-child(2) {
-  transition-delay: 0.12s;
-}
-
-.home-projects--reveal .home-project:nth-child(3) {
-  transition-delay: 0.24s;
-}
-
-.home-projects--reveal .home-project:nth-child(4) {
-  transition-delay: 0.36s;
-}
-
-.home-projects--reveal.is-visible .home-project {
-  opacity: 1;
-  transform: none;
-}
-
 /* Footer icon row: same links as the top bar, so keep it small */
 .social .contact-icons {
   margin-top: 1.5rem;
   font-size: 1.7rem;
-}
-
-/* Tablets: the four research cards go two by two */
-@media (max-width: 991.98px) {
-  .home-projects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* Phones and small tablets: the outdoor photo floats to the right of the paragraph after
@@ -390,29 +220,6 @@ html[data-theme="dark"] {
   .home-stat-num:focus {
     font-size: 3rem;
   }
-
-  .home-projects {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* One card per row, with the picture beside the text so the cards stay short */
-  .home-project,
-  .home-project:hover,
-  .home-project:focus {
-    flex-direction: row;
-  }
-
-  .home-project-card {
-    flex: 1 1 0;
-    flex-direction: row;
-    align-items: center;
-    min-width: 0;
-  }
-
-  .home-project-media {
-    flex: 0 0 6.5rem;
-    width: 6.5rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -421,16 +228,6 @@ html[data-theme="dark"] {
   .about-hero .availability,
   .about-side-photo,
   .post article > .clearfix > p {
-    animation: none;
-  }
-
-  .home-project-card,
-  .home-project-img,
-  .home-project-arrow {
-    transition: none;
-  }
-
-  .home-project-dot {
     animation: none;
   }
 }

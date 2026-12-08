@@ -264,7 +264,7 @@
       {% endif %}
       {% assign project = site.data.research_projects[entry.research] %}
       {% if project %}
-        <a class="pub-project" href="{{ '/research/' | relative_url }}#{{ project.anchor }}"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>{{ project.label }}</a>
+        <a class="pub-project" href="{{ '/' | relative_url }}#{{ project.anchor }}"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>{{ project.label }}</a>
       {% endif %}
     </div>
     {% if site.enable_publication_badges %}

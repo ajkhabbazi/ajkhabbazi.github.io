@@ -1977,56 +1977,6 @@ details.about-more {
   }
 }
 
-/* Research heading on home: the section name on the left, a pill to the full research page
-   on the right (below the name on narrow screens). Its arrow nudges forward on hover. */
-.home-section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-}
-
-a.home-section-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
-  border: 1px solid var(--global-theme-color);
-  border-radius: 999px;
-  color: var(--global-theme-color);
-  font-size: 0.85rem;
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-
-  i {
-    font-size: 0.75rem;
-    transition: transform 0.2s ease;
-  }
-
-  &:hover,
-  &:focus {
-    background-color: var(--global-theme-color);
-    color: var(--global-bg-color);
-    text-decoration: none;
-
-    i {
-      transform: translateX(3px);
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  a.home-section-more,
-  a.home-section-more i {
-    transition: none;
-  }
-}
-
 /* Section headings that link somewhere */
 a.heading-link {
   color: inherit;
@@ -2059,7 +2009,7 @@ a.heading-link {
   padding-top: 1.5rem;
   border-top: 1px solid var(--global-divider-color);
 
-  h2 {
+  h3 {
     font-size: 1.6rem;
     margin-bottom: 0.75rem;
   }

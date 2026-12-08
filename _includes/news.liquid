@@ -5,10 +5,10 @@
   its front matter, which supplies the label text, the filter chips and a
   color (see `_sass/_news.scss`). Adding an item needs no change here.
 
-  Included with `limit=true` (the about page), only the first
+  Included with `limit=true` (no page does now), only the first
   `page.announcements.limit` items are rendered, one row each (`newsfeed--compact`),
   followed by a link to the news page.
-  Included without `limit` (the news page), everything is shown, no button is
+  Included without `limit` (the News section of the home page), everything is shown, no button is
   rendered, and a row of per-kind filter chips is shown above the feed. There
   the list also sits on a solid panel, grouped under year headings along a
   timeline (`newsfeed--full`), so it stays readable over the site backdrop.
@@ -112,7 +112,7 @@
 </div>
 
 <script>
-  // Kind filters. Only rendered on the full news page, where no entry is hidden
+  // Kind filters. Only rendered on the full feed, where no entry is hidden
   // by the "show earlier updates" toggle, so [hidden] here is ours alone.
   document.querySelectorAll('.newsfeed-filters').forEach(function (bar) {
     const feed = bar.closest('.newsfeed');
@@ -149,7 +149,7 @@
     });
   });
 
-  // News page only: entries fade in as they scroll into view, a short step apart when
+  // Full feed only: entries fade in as they scroll into view, a short step apart when
   // several arrive together. The hiding class is added here, so nothing hides without it.
   (function () {
     var entries = document.querySelectorAll('.newsfeed--full .newsfeed-entry');

@@ -1,9 +1,8 @@
-/* Research page: expandable project cards, stat tiles, photo band.
+/* Research section of the home page: expandable project cards, stat tiles, photo band.
    Plain CSS on purpose (no nesting, no calc) so it survives the deploy minifier. */
 
-html {
-  scroll-behavior: smooth;
-}
+/* No smooth scrolling here: links that should glide (cards, top-bar sections) ask for it in
+   their scripts, so a page opened at a section (/#publications) lands there at once. */
 
 /* Status colors: blue while in progress, green once completed. Lighter in dark mode. */
 html {
@@ -459,10 +458,6 @@ html[data-theme="dark"] .research-section-logo--recolor-dark {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   .research-reveal {
     opacity: 1;
     transform: none;

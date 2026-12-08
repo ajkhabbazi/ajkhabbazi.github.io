@@ -10,12 +10,7 @@ profile:
   image: arash.jpeg
   image_circular: true # crops the image to make it circular
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
 social: false # the icons are in the top bar on every page, so no second row at the bottom
-
-announcements:
-  enabled: true # includes a list of news items
-  limit: 5 # number shown before the "show earlier updates" button; leave blank to show all
 
 latest_posts:
   enabled: false

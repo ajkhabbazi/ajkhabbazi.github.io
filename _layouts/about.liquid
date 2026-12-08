@@ -41,87 +41,22 @@ layout: default
   <article>
     <div class="clearfix home-bio">{{ content }}</div>
 
-    <!-- Research: one number and a lead line, then the four PhD projects,
-         each card linking to its card on the research page -->
-    <h2 class="home-section-head" style="margin-top: 2rem;">
-      <a href="{{ '/research/' | relative_url }}" class="heading-link">Research</a>
-      <a class="home-section-more" href="{{ '/research/' | relative_url }}">Explore all projects<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-    </h2>
-    {% include research_intro.liquid %}
-    <div class="home-projects">
-      <a class="home-project home-project--done" href="{{ '/research/' | relative_url }}#project-field">
-        <span class="home-project-card">
-          <span class="home-project-media"><img class="home-project-img" src="{{ '/assets/img/research/field-demos-fig1.webp' | relative_url }}" alt="" loading="lazy"></span>
-          <span class="home-project-body">
-            <span class="home-project-title">Field evidence<i class="fa-solid fa-arrow-right home-project-arrow" aria-hidden="true"></i></span>
-            <span class="home-project-text">4% of advanced control papers test in real buildings. 71% of tests use potentially unreliable protocols. Others report 15&ndash;22% savings.</span>
-            <span class="home-project-status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Completed</span>
-          </span>
-        </span>
-      </a>
-      <a class="home-project" href="{{ '/research/' | relative_url }}#project-savings">
-        <span class="home-project-card">
-          <span class="home-project-media"><img class="home-project-img" src="{{ '/assets/img/research/savings-thumb.webp' | relative_url }}" alt="" loading="lazy"></span>
-          <span class="home-project-body">
-            <span class="home-project-title">Savings measurement<i class="fa-solid fa-arrow-right home-project-arrow" aria-hidden="true"></i></span>
-            <span class="home-project-text">Tests that control only part of a building overstate savings, sometimes several times over, by missing heat from neighboring zones.</span>
-            <span class="home-project-status"><span class="home-project-dot" aria-hidden="true"></span>In progress</span>
-          </span>
-        </span>
-      </a>
-      <a class="home-project" href="{{ '/research/' | relative_url }}#project-sbsim">
-        <span class="home-project-card">
-          <span class="home-project-media"><img class="home-project-img" src="{{ '/assets/img/research/sbsim-floorplan.png' | relative_url }}" alt="" loading="lazy"></span>
-          <span class="home-project-body">
-            <span class="home-project-title">Simulator benchmark<i class="fa-solid fa-arrow-right home-project-arrow" aria-hidden="true"></i></span>
-            <span class="home-project-text">Co-leading a benchmark of how fast reinforcement learning agents train in Google&rsquo;s SBSim versus EnergyPlus.</span>
-            <span class="home-project-status"><span class="home-project-dot" aria-hidden="true"></span>In progress</span>
-          </span>
-        </span>
-      </a>
-      <a class="home-project" href="{{ '/research/' | relative_url }}#project-control">
-        <span class="home-project-card">
-          <span class="home-project-media"><img class="home-project-img" src="{{ '/assets/img/research/campus-thumb.webp' | relative_url }}" alt="" loading="lazy"></span>
-          <span class="home-project-body">
-            <span class="home-project-title">Control algorithms<i class="fa-solid fa-arrow-right home-project-arrow" aria-hidden="true"></i></span>
-            <span class="home-project-text">Developing learning-based control that needs little data and engineering effort, to cut the Purdue campus&rsquo;s peak cooling demand.</span>
-            <span class="home-project-status"><span class="home-project-dot" aria-hidden="true"></span>In progress</span>
-          </span>
-        </span>
-      </a>
-    </div>
-    <!-- Cards fade in one after another when the row scrolls into view. The hiding class is
-         added here, so without scripts (or with reduced motion) the cards simply show. -->
-    <script>
-      (function () {
-        var row = document.querySelector(".home-projects");
-        if (!row || !("IntersectionObserver" in window)) return;
-        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        row.classList.add("home-projects--reveal");
-        var observer = new IntersectionObserver(
-          function (entries) {
-            for (var i = 0; i < entries.length; i++) {
-              if (entries[i].isIntersecting) {
-                row.classList.add("is-visible");
-                observer.disconnect();
-                return;
-              }
-            }
-          },
-          { threshold: 0.15 }
-        );
-        observer.observe(row);
-      })();
-    </script>
+    <!-- The whole site on one page: each top-bar link scrolls to its section here
+         (assets/js/home-nav.js), and /research/, /publications/ and /news/ redirect to them -->
+    <section class="home-section" id="research" aria-labelledby="research-title">
+      <h2 class="home-section-title" id="research-title">Research</h2>
+      {% include research.liquid %}
+    </section>
 
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2 style="margin-top: 2rem;">
-        <a href="{{ '/news/' | relative_url }}" class="heading-link">News</a>
-      </h2>
+    <section class="home-section" id="publications" aria-labelledby="publications-title">
+      <h2 class="home-section-title" id="publications-title">Publications</h2>
+      {% include publications.liquid %}
+    </section>
 
-      <div class="home-panel">{% include news.liquid limit=true %}</div>
-    {% endif %}
+    <section class="home-section" id="news" aria-labelledby="news-title">
+      <h2 class="home-section-title" id="news-title">News</h2>
+      {% include news.liquid %}
+    </section>
 
     <!-- Latest posts -->
     {% if page.latest_posts and page.latest_posts.enabled %}
@@ -129,14 +64,6 @@ layout: default
         <a href="{{ '/blog/' | relative_url }}" class="heading-link">latest posts</a>
       </h2>
       {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2 style="margin-top: 2rem;">
-        <a href="{{ '/publications/' | relative_url }}" class="heading-link">Select Publications</a>
-      </h2>
-      <div class="home-panel">{% include selected_papers.liquid %}</div>
     {% endif %}
 
     <!-- Social -->
@@ -153,3 +80,5 @@ layout: default
     {% endif %}
   </article>
 </div>
+
+<script defer src="{{ '/assets/js/home-nav.js' | relative_url }}"></script>

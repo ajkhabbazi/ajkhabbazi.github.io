@@ -1,10 +1,10 @@
-// Research page: links that open a card, count-up stats, fade-in on scroll.
+// Research section of the home page: links that open a card, count-up stats, fade-in on scroll.
 // Everything here is an enhancement. The page reads fully without it.
 (function () {
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canObserve = "IntersectionObserver" in window;
 
-  // Open the card a link or the address bar points to, e.g. /research/#project-savings
+  // Open the card a link or the address bar points to, e.g. /#project-savings
   function openCard(id, scroll) {
     if (!id) return false;
     var el = document.getElementById(id);
@@ -14,10 +14,11 @@
     return true;
   }
 
-  // Any in-page link to a card
-  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  // Any link to a card on this page, written #project-savings or /#project-savings
+  document.querySelectorAll('a[href*="#"]').forEach(function (a) {
     a.addEventListener("click", function (event) {
-      var id = a.getAttribute("href").slice(1);
+      if (a.host !== window.location.host || a.pathname !== window.location.pathname) return;
+      var id = a.hash.slice(1);
       if (openCard(id, true)) {
         event.preventDefault();
         if (window.history && window.history.replaceState) window.history.replaceState(null, "", "#" + id);
