@@ -92,19 +92,9 @@ html[data-theme="dark"] {
   margin-left: 0.3rem;
 }
 
+/* Every logo in a card as tall as the Purdue mark (the images are cropped to their edges) */
 .research-project-logos .research-section-logo {
-  height: 18px;
-}
-
-/* The Purdue and CU Boulder marks and the UBC crest are compact, so they can stand a little taller */
-.research-project-logos .research-section-logo--wide,
-.research-project-logos .research-section-logo--invert-dark:not(.research-section-logo--wordmark) {
   height: 22px;
-}
-
-/* Two-line wordmarks (Laboratory of the Rockies, Trane Technologies) need more height to stay legible */
-.research-project-logos .research-section-logo--lockup {
-  height: 24px;
 }
 
 .research-section-logo--emblem {
