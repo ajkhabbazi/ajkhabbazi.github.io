@@ -1,10 +1,12 @@
 {% comment %}
-  Publications section of the home page: filter chips, then the papers by year. Only the
+  Publications section of the home page: filter chips with links to the Google Scholar and
+  ResearchGate profiles (from _data/socials.yml) on the right, then the papers by year. Only the
   papers marked selected={true} in papers.bib show at first. A line at the top of the panel says
   so, and its button and the one at the foot show them all (assets/js/publications.js).
 {% endcomment %}
 {% include bib_search.liquid %}
 
+<div class="pub-bar">
 <div class="pub-filters" role="group" aria-label="Filter publications by kind">
   <button class="pub-filter pub-filter--active" type="button" data-pub-filter="all" aria-pressed="true">All</button>
   <button class="pub-filter pub-filter--journal" type="button" data-pub-filter="journal" aria-pressed="false">Journal</button>
@@ -12,6 +14,15 @@
   <button class="pub-filter pub-filter--preprint" type="button" data-pub-filter="preprint" aria-pressed="false">Preprint</button>
   <button class="pub-filter pub-filter--abstract" type="button" data-pub-filter="abstract" aria-pressed="false">Abstract</button>
   <button class="pub-filter pub-filter--thesis" type="button" data-pub-filter="thesis" aria-pressed="false">Thesis</button>
+</div>
+<div class="pub-profiles">
+  {% if site.data.socials.scholar_userid %}
+    <a class="pub-profile pub-profile--scholar" href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Google Scholar</span></a>
+  {% endif %}
+  {% if site.data.socials.research_gate_profile %}
+    <a class="pub-profile pub-profile--researchgate" href="https://www.researchgate.net/profile/{{ site.data.socials.research_gate_profile }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-researchgate" aria-hidden="true"></i><span>ResearchGate</span></a>
+  {% endif %}
+</div>
 </div>
 
 <div class="publications publications--page">
