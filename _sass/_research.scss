@@ -15,15 +15,6 @@ html[data-theme="dark"] {
   --status-green: #5cc48f;
 }
 
-.research-eyebrow {
-  margin: 0 0 0.4rem;
-  color: var(--global-theme-color);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 /* The small dot in an in-progress status pill blinks */
 .research-pulse {
   animation: research-blink 1.4s ease-in-out infinite;
