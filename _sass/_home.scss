@@ -1,7 +1,7 @@
 /* Home page, the whole site on one page: section spacing, research intro, smaller footer icons.
    Plain CSS on purpose (no nesting, no calc) so it survives the deploy minifier. */
 
-/* Research, Publications and News, one after another. A top-bar link scrolls a section to just
+/* Research, Skills, Publications and News, one after another. A top-bar link scrolls a section to just
    under the fixed bar. */
 .home-section {
   margin-top: 3rem;

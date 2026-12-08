@@ -1,0 +1,15 @@
+{% comment %}
+  Skills section of the home page: one row per group, from _data/skills.yml (the resume's rows).
+{% endcomment %}
+<div class="skills-panel">
+  {% for group in site.data.skills %}
+    <div class="skills-row">
+      <h3 class="skills-label">{{ group.label }}</h3>
+      <ul class="skills-list">
+        {% for item in group.items %}
+          <li class="skills-item">{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</div>

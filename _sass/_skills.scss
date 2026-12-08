@@ -1,0 +1,63 @@
+/* Skills section of the home page: one panel, a label and a row of tags per group, the tags in
+   one color. Plain CSS on purpose (no nesting, no calc) so it survives the deploy minifier. */
+
+.skills-panel {
+  padding: 0.4rem 1.25rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  background-color: var(--global-card-bg-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.skills-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.skills-row:first-child {
+  border-top: none;
+}
+
+.post .skills-label {
+  flex: 0 0 11rem;
+  margin: 0;
+  color: var(--global-theme-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills-item {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  color: var(--global-text-color);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* On a phone the label sits above its tags */
+@media (max-width: 575.98px) {
+  .skills-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .post .skills-label {
+    flex-basis: auto;
+  }
+}

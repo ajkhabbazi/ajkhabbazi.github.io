@@ -1,0 +1,45 @@
+# Skills section of the home page (_includes/skills.liquid). Word for word the SKILLS rows of the
+# resume (career-ajk/resume/resume-ajk.tex): change them there first, then here.
+- label: AI Methods
+  items:
+    - Reinforcement Learning (SAC, PPO)
+    - Supervised and Unsupervised Learning
+    - Large Language Models (LLMs)
+- label: Control & Optimization
+  items:
+    - Model Predictive Control
+    - Data-Driven Predictive Control
+    - Convex Optimization
+    - System Identification
+- label: Frameworks
+  items:
+    - CVXPY
+    - TensorFlow
+    - TF-Agents
+    - scikit-learn
+    - XGBoost
+    - Stable-Baselines3
+    - PyTorch
+    - Gurobi
+- label: Simulation
+  items:
+    - Google SBSim
+    - Gymnasium
+    - EnergyPlus
+    - BOPTEST
+    - OCHRE
+    - TRNSYS
+    - EES
+    - Ansys Fluent
+- label: Programming & Tools
+  items:
+    - Python (NumPy, SciPy, Pandas)
+    - MATLAB
+    - C
+    - SQL
+    - MySQL
+    - InfluxDB
+    - Grafana
+    - Git
+    - Linux
+    - Docker
