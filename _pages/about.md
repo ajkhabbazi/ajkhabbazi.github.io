@@ -11,6 +11,7 @@ profile:
   image_circular: true # crops the image to make it circular
 
 social: false # the icons are in the top bar on every page, so no second row at the bottom
+news_shown: 5 # news items shown before the "Show earlier updates" button
 
 latest_posts:
   enabled: false

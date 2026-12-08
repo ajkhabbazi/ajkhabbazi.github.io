@@ -8,8 +8,9 @@
   Included with `limit=true` (no page does now), only the first
   `page.announcements.limit` items are rendered, one row each (`newsfeed--compact`),
   followed by a link to the news page.
-  Included without `limit` (the News section of the home page), everything is shown, no button is
-  rendered, and a row of per-kind filter chips is shown above the feed. There
+  Included without `limit` (the News section of the home page), every item is rendered, and a
+  row of per-kind filter chips is shown above the feed. With `collapsed=N`, only the first N
+  show at first, and a button at the foot of the panel shows the rest and hides them again. There
   the list also sits on a solid panel, grouped under year headings along a
   timeline (`newsfeed--full`), so it stays readable over the site backdrop.
   Each entry has its date in a left column and its kind's icon in a dot on
@@ -18,7 +19,7 @@
 
 {% assign news_size = site.news | size %}
 
-<div class="newsfeed{% if include.limit %} newsfeed--compact{% else %} newsfeed--full{% endif %}">
+<div class="newsfeed{% if include.limit %} newsfeed--compact{% else %} newsfeed--full{% endif %}"{% if include.collapsed %} data-newsfeed-collapsed="{{ include.collapsed }}"{% endif %}>
   {% if news_size > 0 %}
     {% assign news_items = site.news | sort: 'date' | reverse %}
 
@@ -63,9 +64,13 @@
           {% break %}
         {% endif %}
         {% assign item_year = item.date | date: '%Y' %}
+        {% assign item_folded = false %}
+        {% if include.collapsed and forloop.index > include.collapsed %}
+          {% assign item_folded = true %}
+        {% endif %}
         {% unless include.limit %}
           {% if item_year != previous_year %}
-            <li class="newsfeed-year" data-newsfeed-year="{{ item_year }}">{{ item_year }}</li>
+            <li class="newsfeed-year" data-newsfeed-year="{{ item_year }}"{% if item_folded %} hidden{% endif %}>{{ item_year }}</li>
             {% assign previous_year = item_year %}
           {% endif %}
         {% endunless %}
@@ -74,6 +79,9 @@
           data-newsfeed-year="{{ item_year }}"
           {% if item.kind %}
             data-newsfeed-kind="{{ item.kind }}"
+          {% endif %}
+          {% if item_folded %}
+            hidden
           {% endif %}
         >
           {% comment %} The year is in the heading on the news page, so only the home rows repeat it. {% endcomment %}
@@ -101,6 +109,15 @@
           </div>
         </li>
       {% endfor %}
+      {% if include.collapsed and news_size > include.collapsed %}
+        {% assign folded_count = news_size | minus: include.collapsed %}
+        <li class="newsfeed-toggle-row">
+          <button class="newsfeed-toggle" type="button" aria-expanded="false">
+            <span class="newsfeed-toggle-label">Show {{ folded_count }} earlier updates</span>
+            <span class="newsfeed-toggle-caret" aria-hidden="true">&#9662;</span>
+          </button>
+        </li>
+      {% endif %}
     </ul>
 
     {% if hidden_count > 0 %}
@@ -112,33 +129,31 @@
 </div>
 
 <script>
-  // Kind filters. Only rendered on the full feed, where no entry is hidden
-  // by the "show earlier updates" toggle, so [hidden] here is ours alone.
-  document.querySelectorAll('.newsfeed-filters').forEach(function (bar) {
-    const feed = bar.closest('.newsfeed');
-    if (!feed) return;
-
-    const buttons = bar.querySelectorAll('.newsfeed-filter');
+  // Full feed: the kind filters and, when the feed starts collapsed, the button at its foot.
+  // An entry shows when it matches the chosen kind and, while collapsed, is among the first N
+  // that match. [hidden] on entries, years and the button row is set here alone.
+  document.querySelectorAll('.newsfeed--full').forEach(function (feed) {
+    const bar = feed.querySelector('.newsfeed-filters');
+    const buttons = bar ? bar.querySelectorAll('.newsfeed-filter') : [];
     const entries = feed.querySelectorAll('.newsfeed-entry');
+    const years = feed.querySelectorAll('.newsfeed-year');
+    const toggle = feed.querySelector('.newsfeed-toggle');
+    const row = toggle ? toggle.closest('.newsfeed-toggle-row') : null;
+    const label = toggle ? toggle.querySelector('.newsfeed-toggle-label') : null;
+    const limit = parseInt(feed.dataset.newsfeedCollapsed || '0', 10);
+    let selected = 'all';
+    let expanded = false;
 
-    bar.addEventListener('click', function (event) {
-      const button = event.target.closest('.newsfeed-filter');
-      if (!button) return;
-
-      const selected = button.dataset.newsfeedFilter;
-
-      buttons.forEach(function (other) {
-        const active = other === button;
-        other.classList.toggle('newsfeed-filter--active', active);
-        other.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-
+    function apply() {
+      let matching = 0;
       entries.forEach(function (entry) {
-        entry.hidden = selected !== 'all' && entry.dataset.newsfeedKind !== selected;
+        const match = selected === 'all' || entry.dataset.newsfeedKind === selected;
+        if (match) matching += 1;
+        entry.hidden = !match || (limit > 0 && !expanded && matching > limit);
       });
 
       // A year heading stays only while one of its entries is showing.
-      feed.querySelectorAll('.newsfeed-year').forEach(function (heading) {
+      years.forEach(function (heading) {
         const year = heading.dataset.newsfeedYear;
         let any = false;
         entries.forEach(function (entry) {
@@ -146,7 +161,42 @@
         });
         heading.hidden = !any;
       });
-    });
+
+      if (!toggle) return;
+      const folded = matching - limit;
+      row.hidden = folded <= 0;
+      toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      toggle.classList.toggle('newsfeed-toggle--open', expanded);
+      label.textContent = expanded ? 'Show fewer' : folded === 1 ? 'Show 1 earlier update' : 'Show ' + folded + ' earlier updates';
+    }
+
+    if (bar) {
+      bar.addEventListener('click', function (event) {
+        const button = event.target.closest('.newsfeed-filter');
+        if (!button) return;
+        selected = button.dataset.newsfeedFilter;
+        buttons.forEach(function (other) {
+          const active = other === button;
+          other.classList.toggle('newsfeed-filter--active', active);
+          other.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        apply();
+      });
+    }
+
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        expanded = !expanded;
+        apply();
+        // Folding up from far down the list would leave the reader below the feed.
+        if (!expanded) {
+          const box = toggle.getBoundingClientRect();
+          if (box.top < 0 || box.bottom > window.innerHeight) toggle.scrollIntoView({ block: 'center' });
+        }
+      });
+    }
+
+    apply();
   });
 
   // Full feed only: entries fade in as they scroll into view, a short step apart when

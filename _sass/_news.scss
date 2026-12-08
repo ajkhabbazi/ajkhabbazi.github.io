@@ -339,6 +339,11 @@ html[data-theme="dark"] {
   display: none;
 }
 
+/* The button that shows the rest of a collapsed feed, at the foot of the panel under the text */
+.newsfeed--full .newsfeed-toggle-row {
+  padding: 0.3rem 0.6rem 0.5rem 6.4rem;
+}
+
 /* Fade-in on scroll. The script in news.liquid adds the classes. */
 .newsfeed--full .newsfeed-entry.newsfeed-reveal {
   opacity: 0;
@@ -370,6 +375,10 @@ html[data-theme="dark"] {
 
   .newsfeed--full .newsfeed-dot {
     left: 3.7rem;
+  }
+
+  .newsfeed--full .newsfeed-toggle-row {
+    padding-left: 5.6rem;
   }
 }
 /* news-full:end */
@@ -415,7 +424,8 @@ html[data-theme="dark"] {
 /* news-compact:end */
 
 /* The site colors every span directly, so the label would ignore its button's color. */
-.newsfeed .newsfeed-filter span {
+.newsfeed .newsfeed-filter span,
+.newsfeed .newsfeed-toggle span {
   color: inherit;
 }
 
