@@ -1,5 +1,7 @@
 {% comment %}
-  Publications section of the home page: filter chips, then every paper by year.
+  Publications section of the home page: filter chips, then the papers by year. Only the
+  papers marked selected={true} in papers.bib show at first; the button at the foot of the
+  panel shows them all (assets/js/publications.js).
 {% endcomment %}
 {% include bib_search.liquid %}
 
@@ -15,6 +17,13 @@
 <div class="publications publications--page">
 
 {% bibliography %}
+
+<div class="pub-toggle-row" hidden>
+  <button class="pub-toggle" type="button" aria-expanded="false">
+    <span class="pub-toggle-label">Show all publications</span>
+    <span class="pub-toggle-caret" aria-hidden="true">&#9662;</span>
+  </button>
+</div>
 
 </div>
 

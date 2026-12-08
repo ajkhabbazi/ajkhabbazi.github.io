@@ -1,5 +1,7 @@
-// Publications page: filter the list by kind (journal, conference, ...), and fade entries in.
-// The kind comes from each entry's own label, so new papers need no change here.
+// Publications section: at first only the selected papers (selected={true} in papers.bib), with
+// a button at the foot of the panel for all of them; filters by kind (journal, conference, ...),
+// which show every paper of that kind; and a fade-in. The kind comes from each entry's own
+// label, so new papers need no change here.
 (function () {
   var page = document.querySelector(".publications--page");
   var bar = document.querySelector(".pub-filters");
@@ -13,6 +15,9 @@
     li.setAttribute("data-pub-kind", kind);
     counts[kind] = (counts[kind] || 0) + 1;
   });
+  var picked = items.filter(function (li) {
+    return li.querySelector("[data-pub-selected]");
+  });
 
   var buttons = Array.prototype.slice.call(bar.querySelectorAll(".pub-filter"));
   buttons.forEach(function (button) {
@@ -25,19 +30,19 @@
     button.textContent = button.textContent.trim() + " (" + n + ")";
   });
 
-  bar.addEventListener("click", function (event) {
-    var button = event.target.closest(".pub-filter");
-    if (!button) return;
-    var selected = button.getAttribute("data-pub-filter");
+  var toggle = page.querySelector(".pub-toggle");
+  var row = toggle ? toggle.parentNode : null;
+  var label = toggle ? toggle.querySelector(".pub-toggle-label") : null;
+  // Fold to the selected papers only when some, but not all, are selected
+  var canFold = toggle && picked.length > 0 && picked.length < items.length;
+  var kind = "all";
+  var expanded = !canFold;
 
-    buttons.forEach(function (other) {
-      var active = other === button;
-      other.classList.toggle("pub-filter--active", active);
-      other.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-
+  function apply() {
+    var folded = kind === "all" && !expanded;
     items.forEach(function (li) {
-      li.hidden = selected !== "all" && li.getAttribute("data-pub-kind") !== selected;
+      if (kind !== "all") li.hidden = li.getAttribute("data-pub-kind") !== kind;
+      else li.hidden = folded && picked.indexOf(li) < 0;
     });
 
     // A year stays only while one of its entries is showing.
@@ -50,7 +55,40 @@
       var heading = list.previousElementSibling;
       if (heading && heading.tagName === "H2") heading.hidden = !any;
     });
+
+    if (!toggle) return;
+    row.hidden = !canFold || kind !== "all";
+    toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+    toggle.classList.toggle("pub-toggle--open", expanded);
+    label.textContent = expanded ? "Show selected only" : "Show all " + items.length + " publications";
+  }
+
+  bar.addEventListener("click", function (event) {
+    var button = event.target.closest(".pub-filter");
+    if (!button) return;
+    kind = button.getAttribute("data-pub-filter");
+
+    buttons.forEach(function (other) {
+      var active = other === button;
+      other.classList.toggle("pub-filter--active", active);
+      other.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    apply();
   });
+
+  if (canFold) {
+    toggle.addEventListener("click", function () {
+      expanded = !expanded;
+      apply();
+      // Folding up from far down the list would leave the reader below the panel.
+      if (!expanded) {
+        var box = toggle.getBoundingClientRect();
+        if (box.top < 0 || box.bottom > window.innerHeight) toggle.scrollIntoView({ block: "center" });
+      }
+    });
+  }
+  apply();
 
   // Fade entries in as they scroll into view, a short step apart when several arrive together.
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

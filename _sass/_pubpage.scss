@@ -49,6 +49,47 @@
   display: none;
 }
 
+/* The button at the foot of the panel that shows every paper, or only the selected ones again.
+   Same look as the one under the news. */
+.pub-toggle-row {
+  padding: 0.2rem 0 0.7rem;
+}
+
+.pub-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--global-theme-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The site colors every span directly, so the label would ignore its button's color. */
+.pub-toggle span {
+  color: inherit;
+}
+
+.pub-toggle:hover .pub-toggle-label {
+  color: var(--global-hover-color);
+  text-decoration: underline;
+}
+
+.pub-toggle-caret {
+  font-size: 0.7rem;
+  line-height: 1;
+  transition: transform 0.15s ease-in-out;
+}
+
+/* A class rather than [aria-expanded="true"]: only the script sets the value, so PurgeCSS
+   cannot see it in the built HTML. */
+.pub-toggle.pub-toggle--open .pub-toggle-caret {
+  transform: rotate(180deg);
+}
+
 .publications.publications--page h2.bibliography {
   margin-top: 1.25rem;
   padding-top: 1rem;
@@ -290,6 +331,7 @@ html[data-theme="dark"] {
 
 @media (prefers-reduced-motion: reduce) {
   .pub-filter,
+  .pub-toggle-caret,
   .publications.publications--page ol.bibliography > li,
   .publications.publications--home ol.bibliography > li,
   .publications.publications--page ol.bibliography li .abbr figure,
