@@ -97,6 +97,13 @@ html[data-theme="dark"] {
   height: 22px;
 }
 
+/* Google: its capital G (rows 0 to 93 of the 120-pixel image) is the 22px, and the tail of the g
+   hangs 6.4px below the line without moving the logo up */
+.research-project-logos .research-section-logo--descender {
+  height: 28.4px;
+  margin-bottom: -6.4px;
+}
+
 .research-section-logo--emblem {
   height: 36px;
 }
