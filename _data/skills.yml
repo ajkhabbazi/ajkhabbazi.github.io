@@ -20,6 +20,7 @@
     - XGBoost
     - Stable-Baselines3
     - PyTorch
+    - JAX
     - Gurobi
 - label: Simulation
   items:
