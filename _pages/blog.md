@@ -5,7 +5,7 @@ permalink: /blog/
 title: Blog
 description: Short notes on research and how I work.
 nav: true
-nav_order: 3
+nav_order: 4
 pagination:
   enabled: true
   collection: posts
