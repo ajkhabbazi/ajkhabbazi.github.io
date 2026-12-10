@@ -16,7 +16,7 @@
 
     <details class="research-project" id="project-field">
       <summary>
-        <img src="{{ '/assets/img/research/field-demos-fig1.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
+        <img src="{{ '/assets/img/research/field-overview.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
         <span class="research-project-body">
           <span class="research-project-label">Field evidence</span>
           <span class="research-project-title">What real buildings have shown</span>
@@ -26,6 +26,8 @@
       </summary>
       <div class="research-project-detail">
         <p>Simulation studies suggest model predictive control and reinforcement learning can cut costs, emissions, and grid stress, yet adoption remains limited. I led a team from four institutions in reviewing all 104 known field studies, 24 in homes and 80 in commercial buildings, and evaluating their protocols and reported outcomes. Only 13 studies reported what deployment cost. We made five recommendations for future field research, including more rigorous protocols and open reporting of costs.</p>
+        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/field-overview.webp' | relative_url }}" alt="Overview of the review. A stack of control papers, of which about 1 in 25 tests in a real building; 104 field studies in 24 homes and 80 commercial buildings; and their test protocols, 71% of them potentially unreliable." loading="lazy" data-zoomable>
+        <p class="research-caption">The review followed advanced control from papers to field studies to the protocols behind them.</p>
         <img class="research-figure z-depth-1" src="{{ '/assets/img/research/field-demos.webp' | relative_url }}" alt="Graphical abstract of the review. Field studies are rare, 71% use potentially unreliable protocols, and the more reliable studies report 22% energy and 16% cost savings in homes and 15% energy and 13% cost savings in commercial buildings." loading="lazy" data-zoomable>
         <div class="publications">
           {% bibliography --group_by none --query @*[research=review]* %}
@@ -35,7 +37,7 @@
 
     <details class="research-project" id="project-savings">
       <summary>
-        <img src="{{ '/assets/img/research/savings-thumb.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
+        <img src="{{ '/assets/img/research/savings-overview.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
         <span class="research-project-body">
           <span class="research-project-label">Savings measurement</span>
           <span class="research-project-title">Measuring savings reliably</span>
@@ -45,6 +47,8 @@
       </summary>
       <div class="research-project-detail">
         <p>The review pointed to one common source of error. Many field tests control a few zones in a larger building and report savings for those zones alone. We proved that this overstates whole-building savings, because the heat drawn from neighboring zones is paid for by their equipment and isn&rsquo;t counted. The error grows when the zones are poorly insulated from each other and when the temperature difference between them is larger. We also derived a correction that needs no baseline estimate, and it recovered the true savings in every simulated case. Next, we aim to confirm this in a laboratory experiment.</p>
+        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/savings-overview.webp' | relative_url }}" alt="Overview of the work. In a two-zone house, heat from the uncontrolled upper floor flows down into the controlled first floor, so perceived savings exceed true savings." loading="lazy" data-zoomable>
+        <p class="research-caption">Heat from the uncontrolled floor shows up as savings in the controlled one.</p>
         <img class="research-figure research-figure--small z-depth-1" src="{{ '/assets/img/research/savings.png' | relative_url }}" alt="Line plot of savings overestimation error falling as the controlled zone has more exterior walls" loading="lazy" data-zoomable>
         <p class="research-caption">Savings overstatement falls as the controlled zone has more exterior walls, and grows with &beta;.</p>
         <img class="research-figure z-depth-1" src="{{ '/assets/img/publication_preview/khabbazi2027ashrae-fig.png' | relative_url }}" alt="Left, bar chart of perceived and true season savings for four heating cases. Right, the measured error falling as the load-shifting share of savings grows." loading="lazy" data-zoomable>
@@ -135,7 +139,7 @@
 
     <details class="research-project" id="project-tpc">
       <summary>
-        <img src="{{ '/assets/img/research/tpc-thumb.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
+        <img src="{{ '/assets/img/research/tpc-overview.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
         <span class="research-project-body">
           <span class="research-project-title">Data-driven predictive control</span>
           <span class="research-project-result">The lowest prediction error and failure rate of the predictors tested, especially with limited training data.</span>
@@ -144,6 +148,8 @@
       </summary>
       <div class="research-project-detail">
         <p>Data-driven predictive control can skip much of the modeling work, but its performance depends on how future behavior is predicted from data. We introduced a state-space predictor that connects this approach to established predictive control theory.</p>
+        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/tpc-overview.webp' | relative_url }}" alt="Overview of the work. Past inputs and outputs, arranged as a Hankel matrix, give a state-space predictor, which a predictive controller uses to plan inputs over a horizon." loading="lazy" data-zoomable>
+        <p class="research-caption">A predictor built from past data plans the control inputs over a horizon.</p>
         <img class="research-figure z-depth-1" src="{{ '/assets/img/research/tpc.png' | relative_url }}" alt="Bar charts comparing prediction error, control failure rate, and control cost across predictors as training data grows" loading="lazy" data-zoomable>
         <p class="research-caption">Prediction error, control failure rate, and cost as training data grows.</p>
         <div class="publications">
@@ -154,7 +160,7 @@
 
     <details class="research-project" id="project-ltc">
       <summary>
-        <img src="{{ '/assets/img/research/ltc-thumb.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
+        <img src="{{ '/assets/img/research/ltc-overview.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
         <span class="research-project-body">
           <span class="research-project-title">Control with almost no commissioning</span>
           <span class="research-project-result">Up to 87% of optimal savings under time-varying pricing, in simulation.</span>
@@ -163,6 +169,8 @@
       </summary>
       <div class="research-project-detail">
         <p>Advanced controllers are costly to commission, which limits their use in real buildings. We developed two nearly commissioning-free controllers for objectives such as energy costs and pollution, needing at most two thermal parameters.</p>
+        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/ltc-overview.webp' | relative_url }}" alt="Overview of the work. A typical predictive controller has many settings, while these controllers need at most two thermal parameters. Under time-of-use pricing, cooling moves ahead of the expensive hours while the indoor temperature stays in the comfort band." loading="lazy" data-zoomable>
+        <p class="research-caption">A nearly commissioning-free controller moves cooling to cheaper hours.</p>
         <img class="research-figure research-figure--small z-depth-1" src="{{ '/assets/img/research/ltc.png' | relative_url }}" alt="Time series of electricity price, cooling supplied, and indoor temperature for the controllers under time-of-use pricing" loading="lazy" data-zoomable>
         <p class="research-caption">Price, cooling, and indoor temperature under time-of-use pricing.</p>
         <div class="publications">
@@ -173,7 +181,7 @@
 
     <details class="research-project" id="project-homes">
       <summary>
-        <img src="{{ '/assets/img/research/home-power-thumb.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
+        <img src="{{ '/assets/img/research/homes-overview.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
         <span class="research-project-body">
           <span class="research-project-title">Home power control</span>
           <span class="research-project-result">Coordinated control cut peak current by up to 70% while keeping homes comfortable in nearly all scenarios.</span>
@@ -182,6 +190,8 @@
       </summary>
       <div class="research-project-detail">
         <p>Electric heating, water heating, and EV charging can overload 100&ndash;200 A panels, and upgrades cost <span class="text-nowrap"><span>$2k</span>&ndash;<span>$10k</span></span>. We built a simulation framework to compare control strategies across electrification scenarios.</p>
+        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/homes-overview.webp' | relative_url }}" alt="Overview of the work. A heat pump, a water heater and an EV charger share one electrical panel. Uncoordinated, the household current exceeds the panel limit; coordinated, it stays under it." loading="lazy" data-zoomable>
+        <p class="research-caption">Coordinated control keeps the heat pump, water heater and EV charger under the panel limit.</p>
         <img class="research-figure research-figure--small z-depth-1" src="{{ '/assets/img/research/home-power.png' | relative_url }}" alt="Scatter plots of maximum household current against the panel limit under four control strategies" loading="lazy" data-zoomable>
         <p class="research-caption">Maximum household current against the panel limit, for four control strategies.</p>
         <div class="publications">
@@ -204,7 +214,7 @@
 
     <details class="research-project" id="project-hydrogen">
       <summary>
-        <img src="{{ '/assets/img/publication_preview/mixing-h2.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
+        <img src="{{ '/assets/img/research/hydrogen-overview.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
         <span class="research-project-body">
           <span class="research-project-title">Hydrogen in natural gas pipelines</span>
           <span class="research-project-result">Bottom-side injection mixes in a pipe length about four times shorter than horizontal injection and five times shorter than top-side injection.</span>
@@ -213,6 +223,8 @@
       </summary>
       <div class="research-project-detail">
         <p>Canada has committed to <a href="https://www.canada.ca/en/services/environment/weather/climatechange/climate-plan/net-zero-emissions-2050.html">net-zero emissions by 2050</a>. One way to cut emissions from natural gas is to blend renewable hydrogen into the pipelines already in the ground. The catch is that hydrogen is about eight times lighter than natural gas, so when injected from the top it stays trapped along the top wall instead of mixing in. In an NSERC-funded collaboration between FortisBC and UBC, I used CFD with ideal and real gas models to find where and how to inject it. Narrowing the injection pipe cut the distance needed to mix from 143 to 38 pipe diameters, because the faster jet reaches deeper into the main flow. Among injection directions, bottom-side injection won, because the hydrogen rises through the natural gas and mixes on its way up.</p>
+        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/hydrogen-overview.webp' | relative_url }}" alt="Overview of the work. Hydrogen injected from the top stays along the top wall and mixes last; horizontal injection mixes sooner; bottom-side injection rises through the natural gas and mixes first." loading="lazy" data-zoomable>
+        <p class="research-caption">Where hydrogen enters the pipe sets how far it travels before it mixes.</p>
         <img class="research-figure z-depth-1" src="{{ '/assets/img/publication_preview/mixing-h2.webp' | relative_url }}" alt="Graphical abstract of the paper. Hydrogen enters a natural gas pipeline through a side pipe and mixes with the natural gas downstream." loading="lazy" data-zoomable>
         <img class="research-figure z-depth-1" src="{{ '/assets/img/research/hydrogen.png' | relative_url }}" alt="Plots of hydrogen mixing variation along the pipe for top-side, horizontal, and bottom-side injection" loading="lazy" data-zoomable>
         <p class="research-caption">Mixing along the pipe for top-side, horizontal, and bottom-side injection.</p>
