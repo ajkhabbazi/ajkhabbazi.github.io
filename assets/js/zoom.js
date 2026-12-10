@@ -1,7 +1,9 @@
 // Initialize medium zoom.
 $(document).ready(function () {
   medium_zoom = mediumZoom("[data-zoomable]", {
-    background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee", // + 'ee' for trasparency.
+    // The page's own background, solid, so nothing shows behind a zoomed figure. As a CSS variable
+    // it follows the light and dark themes. (Appending "ee" to the variable broke on "#fff".)
+    background: "var(--global-bg-color)",
     margin: 40, // keep the whole figure in view with some space around it
   });
 
