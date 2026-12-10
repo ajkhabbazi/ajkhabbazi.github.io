@@ -1343,6 +1343,11 @@ img.medium-zoom-image--opened {
   will-change: auto;
 }
 
+/* A card thumbnail sits in a box of fixed shape, so the zoomed copy keeps the picture's own shape */
+body > img.medium-zoom-image {
+  object-fit: contain;
+}
+
 /* Desktop pages are drawn at 90%, the same as browser zoom at 90%. The std-zoom class is set
    in head.liquid, only in browsers that measure zoomed elements the standard way; others stay
    at 100%. medium-zoom places its copy of a figure from measurements in screen pixels, so the

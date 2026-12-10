@@ -26,6 +26,13 @@
     });
   });
 
+  // A card's thumbnail zooms when clicked (medium-zoom, data-zoomable) and leaves the card as it is
+  document.querySelectorAll(".research-project > summary > img[data-zoomable]").forEach(function (img) {
+    img.addEventListener("click", function (event) {
+      event.preventDefault();
+    });
+  });
+
   window.addEventListener("hashchange", function () {
     openCard(window.location.hash.slice(1), true);
   });
