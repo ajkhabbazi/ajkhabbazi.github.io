@@ -6,4 +6,4 @@ inline: true
 related_posts: false
 ---
 
-I received the **William H. and Barbara L. Rakosnik Graduate Student Support Scholarship** from Purdue University Mechanical Engineering!
+I received the **Rakosnik Graduate Student Support Scholarship** from Purdue University Mechanical Engineering!
