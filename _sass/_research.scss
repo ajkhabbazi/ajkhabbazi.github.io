@@ -120,7 +120,8 @@ html[data-theme="dark"] .research-section-logo--plate-dark {
   background-color: #fff;
 }
 
-/* The dark teal Berkeley Lab logo turns light teal, keeping its white building lines visible */
+/* The dark teal Berkeley Lab logo turns light teal, keeping its white building lines visible;
+   the cardinal Stanford wordmark turns light red the same way */
 html[data-theme="dark"] .research-section-logo--recolor-dark {
   filter: invert(1) hue-rotate(180deg);
 }
