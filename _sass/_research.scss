@@ -97,6 +97,11 @@ html[data-theme="dark"] {
   height: 22px;
 }
 
+/* CU Boulder: the name sits in two lines under the mark, so it needs more height to be read */
+.research-project-logos .research-section-logo--stacked {
+  height: 44px;
+}
+
 /* Google: its capital G (rows 0 to 93 of the 120-pixel image) is the 22px, and the tail of the g
    hangs 6.4px below the line without moving the logo up */
 .research-project-logos .research-section-logo--descender {
@@ -108,7 +113,7 @@ html[data-theme="dark"] {
   height: 36px;
 }
 
-/* Purdue: black wordmark on a light page, white wordmark on a dark page */
+/* Purdue and CU Boulder: black wordmark on a light page, white wordmark on a dark page */
 .research-logo-dark {
   display: none;
 }
