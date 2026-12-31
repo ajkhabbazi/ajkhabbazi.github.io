@@ -312,6 +312,7 @@ filtered_bibtex_keywords:
     kind,
     selected,
     slides,
+    status,
     supp,
     video,
     website,
