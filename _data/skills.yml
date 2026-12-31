@@ -10,7 +10,8 @@
     - Model Predictive Control
     - Data-Driven Predictive Control
     - Convex Optimization
-    - System Identification
+    - PID
+    - System ID
 - label: Frameworks
   items:
     - CVXPY
@@ -28,6 +29,7 @@
     - Gymnasium
     - EnergyPlus
     - BOPTEST
+    - Modelica
     - OCHRE
     - TRNSYS
     - EES
@@ -36,9 +38,9 @@
   items:
     - Python (NumPy, SciPy, Pandas)
     - MATLAB
+    - LabVIEW
     - C
     - SQL
-    - MySQL
     - InfluxDB
     - Grafana
     - Git
