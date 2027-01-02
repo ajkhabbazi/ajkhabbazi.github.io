@@ -100,12 +100,94 @@ html[data-theme="dark"] {
 .home-stat {
   display: flex;
   flex: 0 0 auto;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: center;
+  gap: 1.1rem;
   margin: 0;
   padding: 1.5rem 1.75rem 1.25rem;
   background: var(--home-intro-wash);
+}
+
+.home-stat-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* A house and a commercial building beside the number. Energy runs in along the ground line,
+   the windows light up in turn and the bolt pulses. */
+.home-stat-art {
+  flex: 0 0 auto;
+  width: 5.4rem;
+  height: auto;
+  overflow: visible;
+}
+
+.home-art-line {
+  fill: none;
+  stroke: var(--global-theme-color);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-art-win {
+  fill: #f2b53a;
+  fill-opacity: 0.15;
+  stroke: var(--global-theme-color);
+  stroke-width: 1;
+  animation: home-art-win 4.2s ease-in-out infinite;
+}
+
+.home-art-flow {
+  fill: none;
+  stroke: #d9961a;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 3 5;
+  animation: home-art-flow 0.9s linear infinite;
+}
+
+.home-art-bolt {
+  fill: #f2b53a;
+  stroke: #d9961a;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: home-art-bolt 1.8s ease-in-out infinite;
+}
+
+@keyframes home-art-win {
+  0%,
+  100% {
+    fill-opacity: 0.12;
+  }
+
+  35%,
+  65% {
+    fill-opacity: 0.95;
+  }
+}
+
+@keyframes home-art-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes home-art-bolt {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
 }
 
 .home-stat-label {
@@ -205,10 +287,18 @@ html[data-theme="dark"] {
   }
 
   .home-stat {
+    gap: 0.8rem;
+    padding: 1.1rem 1.1rem 0.8rem;
+  }
+
+  .home-stat-text {
     flex-flow: row wrap;
     align-items: baseline;
     gap: 0.45rem;
-    padding: 1.1rem 1.1rem 0.8rem;
+  }
+
+  .home-stat-art {
+    width: 3.4rem;
   }
 
   .home-research-text {
@@ -223,6 +313,9 @@ html[data-theme="dark"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .home-art-win,
+  .home-art-flow,
+  .home-art-bolt,
   .about-hero-photo,
   .about-hero-name,
   .about-hero .availability,
