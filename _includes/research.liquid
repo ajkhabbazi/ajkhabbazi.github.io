@@ -153,7 +153,7 @@
 
     <details class="research-project" id="project-ltc">
       <summary>
-        <img src="{{ '/assets/img/research/ltc-overview.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
+        <img src="{{ '/assets/img/research/ltc-overview.gif' | relative_url }}" alt="" loading="lazy" data-zoomable>
         <span class="research-project-body">
           <span class="research-project-title">Control with almost no commissioning</span>
           <span class="research-project-result">Up to 87% of optimal savings under time-varying pricing, in simulation.</span>
@@ -162,10 +162,8 @@
       </summary>
       <div class="research-project-detail">
         <p>Advanced controllers are costly to commission, which limits their use in real buildings. We developed two nearly commissioning-free controllers for objectives such as energy costs and pollution, needing at most two thermal parameters.</p>
-        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/ltc-overview.webp' | relative_url }}" alt="Overview of the work. A typical predictive controller has many settings, while these controllers need at most two thermal parameters. Under time-of-use pricing, cooling moves ahead of the expensive hours while the indoor temperature stays in the comfort band." loading="lazy" data-zoomable>
+        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/ltc-overview.gif' | relative_url }}" alt="Overview of the work. A typical predictive controller has many settings, while the zeroth-order and first-order controllers need at most two thermal parameters. Under time-of-use pricing, cooling moves ahead of the expensive hours while the indoor temperature stays in the comfort band, and a baseline holds one setpoint. The controllers reach up to 87% of an omniscient controller&rsquo;s savings in simulation." loading="lazy" data-zoomable>
         <p class="research-caption">A nearly commissioning-free controller moves cooling to cheaper hours.</p>
-        <img class="research-figure research-figure--small z-depth-1" src="{{ '/assets/img/research/ltc.png' | relative_url }}" alt="Time series of electricity price, cooling supplied, and indoor temperature for the controllers under time-of-use pricing" loading="lazy" data-zoomable>
-        <p class="research-caption">Price, cooling, and indoor temperature under time-of-use pricing.</p>
         <div class="publications">
           {% bibliography --group_by none --query @*[research=ltc]* %}
         </div>
