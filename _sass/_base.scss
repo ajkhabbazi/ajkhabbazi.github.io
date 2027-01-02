@@ -1735,7 +1735,7 @@ details.about-more {
 /* Outdoor photo beside the first paragraph, with an accent block set off behind it to the
    lower left (so the photo's right edge stays on the column edge). The photo lifts on hover. */
 .about-side-photo {
-  max-width: 52.8%;
+  max-width: 79.2%;
   margin: 0 auto 1.6rem;
 }
 
@@ -1777,6 +1777,8 @@ details.about-more {
 }
 
 /* Tablets and desktops: the bio and the outdoor photo sit in two columns.
+   The photo is at least square. When the text is taller than that, the rule below applies;
+   when it is shorter, the last grid row takes the spare height so the paragraphs stay together.
    Rule: the photo with its caption is exactly as tall as the text, from the top of the first line to the
    bottom of the last, and the blank gap between them is minimal (the accent block's 0.7rem
    plus a little air). The photo never sets the height itself: it fills its column and is
@@ -1784,7 +1786,8 @@ details.about-more {
 @media (min-width: 768px) {
   .home-bio {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 24%;
+    grid-template-columns: minmax(0, 1fr) 36%;
+    grid-template-rows: repeat(8, auto) 1fr;
     column-gap: 1.6rem;
     margin-bottom: 1rem;
 
@@ -1807,7 +1810,7 @@ details.about-more {
 
       .about-side-photo-frame {
         flex: 1 1 auto;
-        min-height: 12rem;
+        aspect-ratio: 1;
       }
 
       .about-side-caption {
