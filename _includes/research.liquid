@@ -34,7 +34,7 @@
 
     <details class="research-project" id="project-field">
       <summary>
-        <img src="{{ '/assets/img/research/field-overview.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
+        <img src="{{ '/assets/img/research/field-overview.gif' | relative_url }}" alt="" loading="lazy" data-zoomable>
         <span class="research-project-body">
           <span class="research-project-label">Field evidence</span>
           <span class="research-project-title">What real buildings have shown</span>
@@ -44,9 +44,8 @@
       </summary>
       <div class="research-project-detail">
         <p>Simulation studies suggest model predictive control and reinforcement learning can cut costs, emissions, and grid stress, yet adoption remains limited. I led a team from four institutions in reviewing all 104 known field studies, 24 in homes and 80 in commercial buildings, and evaluating their protocols and reported outcomes. Only 13 studies reported what deployment cost. We made five recommendations for future field research, including more rigorous protocols and open reporting of costs.</p>
-        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/field-overview.webp' | relative_url }}" alt="Overview of the review. A stack of control papers, of which about 1 in 25 tests in a real building; 104 field studies in 24 homes and 80 commercial buildings; and their test protocols, 71% of them potentially unreliable." loading="lazy" data-zoomable>
+        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/field-overview.gif' | relative_url }}" alt="Overview of the review. A stack of control papers, of which about 1 in 25 tests in a real building; 104 field studies, 24 papers with 52 tests in homes and 80 papers with 154 tests in commercial buildings; their test protocols, 71% of them potentially unreliable; and savings in the more reliable tests, 22% energy and 16% cost in homes and 15% energy and 13% cost in commercial buildings. Below, what makes a test reliable and five recommendations." loading="lazy" data-zoomable>
         <p class="research-caption">The review followed advanced control from papers to field studies to the protocols behind them.</p>
-        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/field-demos.webp' | relative_url }}" alt="Graphical abstract of the review. Field studies are rare, 71% use potentially unreliable protocols, and the more reliable studies report 22% energy and 16% cost savings in homes and 15% energy and 13% cost savings in commercial buildings." loading="lazy" data-zoomable>
         <div class="publications">
           {% bibliography --group_by none --query @*[research=review]* %}
         </div>
