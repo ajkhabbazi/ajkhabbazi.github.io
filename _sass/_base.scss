@@ -1735,10 +1735,21 @@ details.about-more {
 /* Outdoor photo beside the first paragraph, with an accent block set off behind it to the
    lower left (so the photo's right edge stays on the column edge). The photo lifts on hover. */
 .about-side-photo {
-  position: relative;
-  z-index: 0;
   max-width: 52.8%;
   margin: 0 auto 1.6rem;
+}
+
+.about-side-caption {
+  margin-top: 1.2rem;
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.about-side-photo-frame {
+  position: relative;
+  z-index: 0;
 
   &::before {
     content: "";
@@ -1766,7 +1777,7 @@ details.about-more {
 }
 
 /* Tablets and desktops: the bio and the outdoor photo sit in two columns.
-   Rule: the photo is exactly as tall as the text, from the top of the first line to the
+   Rule: the photo with its caption is exactly as tall as the text, from the top of the first line to the
    bottom of the last, and the blank gap between them is minimal (the accent block's 0.7rem
    plus a little air). The photo never sets the height itself: it fills its column and is
    cropped to fit, so the rule holds whatever the text or the screen width. */
@@ -1789,8 +1800,19 @@ details.about-more {
     > .about-side-photo {
       grid-column: 2;
       grid-row: 1 / span 9;
+      display: flex;
+      flex-direction: column;
       max-width: none;
       margin: 0;
+
+      .about-side-photo-frame {
+        flex: 1 1 auto;
+        min-height: 12rem;
+      }
+
+      .about-side-caption {
+        text-align: left;
+      }
 
       img {
         position: absolute;
@@ -1798,7 +1820,7 @@ details.about-more {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 50% 30%;
+        object-position: 50% 50%;
       }
     }
   }
