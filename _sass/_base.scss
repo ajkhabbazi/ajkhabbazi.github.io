@@ -1732,15 +1732,14 @@ details.about-more {
   }
 }
 
-/* Outdoor photo beside the first paragraph, with an accent block set off behind it to the
-   lower left (so the photo's right edge stays on the column edge). The photo lifts on hover. */
+/* Outdoor photo beside the first paragraph, with a caption under it. The photo lifts on hover. */
 .about-side-photo {
   max-width: 79.2%;
   margin: 0 auto 1.6rem;
 }
 
 .about-side-caption {
-  margin-top: 1.2rem;
+  margin-top: 0.6rem;
   color: var(--global-text-color-light);
   font-size: 0.8rem;
   line-height: 1.4;
@@ -1750,18 +1749,6 @@ details.about-more {
 .about-side-photo-frame {
   position: relative;
   z-index: 0;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0.7rem;
-    right: 0.7rem;
-    bottom: -0.7rem;
-    left: -0.7rem;
-    z-index: -1;
-    border-radius: 0.35rem;
-    background: linear-gradient(135deg, var(--global-availability-edge), var(--global-theme-color));
-  }
 
   img {
     display: block;
@@ -1780,8 +1767,7 @@ details.about-more {
    The photo is at least square. When the text is taller than that, the rule below applies;
    when it is shorter, the last grid row takes the spare height so the paragraphs stay together.
    Rule: the photo with its caption is exactly as tall as the text, from the top of the first line to the
-   bottom of the last, and the blank gap between them is minimal (the accent block's 0.7rem
-   plus a little air). The photo never sets the height itself: it fills its column and is
+   bottom of the last, and the blank gap between them is minimal. The photo never sets the height itself: it fills its column and is
    cropped to fit, so the rule holds whatever the text or the screen width. */
 @media (min-width: 768px) {
   .home-bio {
