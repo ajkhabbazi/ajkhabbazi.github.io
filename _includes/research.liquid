@@ -54,7 +54,7 @@
 
     <details class="research-project" id="project-savings">
       <summary>
-        <img src="{{ '/assets/img/research/savings-overview.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
+        <img src="{{ '/assets/img/research/savings-overview.gif' | relative_url }}" alt="" loading="lazy" data-zoomable>
         <span class="research-project-body">
           <span class="research-project-label">Savings measurement</span>
           <span class="research-project-title">Measuring savings reliably</span>
@@ -64,12 +64,8 @@
       </summary>
       <div class="research-project-detail">
         <p>The review pointed to one common source of error. Many field tests control a few zones in a larger building and report savings for those zones alone. We proved that this overstates whole-building savings, because the heat drawn from neighboring zones is paid for by their equipment and isn&rsquo;t counted. The error grows when the zones are poorly insulated from each other and when the temperature difference between them is larger. We also derived a correction that needs no baseline estimate, and it recovered the true savings in every simulated case. Next, we aim to confirm this in a laboratory experiment.</p>
-        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/savings-overview.webp' | relative_url }}" alt="Overview of the work. In a two-zone house, heat from the uncontrolled upper floor flows down into the controlled first floor, so perceived savings exceed true savings." loading="lazy" data-zoomable>
+        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/savings-overview.gif' | relative_url }}" alt="Overview of the work. In a two-zone house, heat from the uncontrolled upper floor flows down into the controlled first floor, so perceived savings exceed true savings. In a season simulation, perceived savings exceed true savings by 65% with a heat pump and 72% with resistance heating under a time-of-use rate, and by 185% and 190% under a flat rate. The error grows with heat flow between zones and with fewer exterior walls." loading="lazy" data-zoomable>
         <p class="research-caption">Heat from the uncontrolled floor shows up as savings in the controlled one.</p>
-        <img class="research-figure research-figure--small z-depth-1" src="{{ '/assets/img/research/savings.png' | relative_url }}" alt="Line plot of savings overestimation error falling as the controlled zone has more exterior walls" loading="lazy" data-zoomable>
-        <p class="research-caption">Savings overstatement falls as the controlled zone has more exterior walls, and grows with &beta;.</p>
-        <img class="research-figure z-depth-1" src="{{ '/assets/img/publication_preview/khabbazi2027ashrae-fig.png' | relative_url }}" alt="Left, bar chart of perceived and true season savings for four heating cases. Right, the measured error falling as the load-shifting share of savings grows." loading="lazy" data-zoomable>
-        <p class="research-caption">A season simulation of a two-story house with control on the first floor only. Perceived savings exceed true savings by 65% to 190%.</p>
         <div class="publications">
           {% bibliography --group_by none --query @*[research=savings]* %}
         </div>
