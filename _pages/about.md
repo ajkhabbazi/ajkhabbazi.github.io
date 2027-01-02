@@ -19,7 +19,7 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-Hey there! I'm a PhD candidate at [Purdue Mechanical Engineering](https://engineering.purdue.edu/ME), with a concentration in [Computational Science and Engineering](https://www.purdue.edu/academics/ogsps/oigp/program/cigp/), advised by Professor [Kevin Kircher](https://kevinjkircher.com/).
+Hey there!<br>I'm a PhD candidate at [Purdue Mechanical Engineering](https://engineering.purdue.edu/ME), with a concentration in [Computational Science and Engineering](https://www.purdue.edu/academics/ogsps/oigp/program/cigp/), advised by Professor [Kevin Kircher](https://kevinjkircher.com/).
 {: .home-bio-lead}
 
 <div class="about-side-photo"><div class="about-side-photo-frame"><picture><source media="(min-width: 768px)" srcset="{{ '/assets/img/arash-waterfall.jpg' | relative_url }}"><img src="{{ '/assets/img/arash-waterfall-tight.jpg' | relative_url }}" class="img-fluid z-depth-1 rounded" alt="Arash sitting on a rock beside a waterfall in Hawaii" loading="lazy"></picture></div>
