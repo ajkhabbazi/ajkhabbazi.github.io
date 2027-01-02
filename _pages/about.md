@@ -23,7 +23,7 @@ Hey there! I'm a PhD candidate at [Purdue Mechanical Engineering](https://engine
 {: .home-bio-lead}
 
 <div class="about-side-photo"><div class="about-side-photo-frame"><picture><source media="(min-width: 768px)" srcset="{{ '/assets/img/arash-waterfall.jpg' | relative_url }}"><img src="{{ '/assets/img/arash-waterfall-tight.jpg' | relative_url }}" class="img-fluid z-depth-1 rounded" alt="Arash sitting on a rock beside a waterfall in Hawaii" loading="lazy"></picture></div>
-<div class="about-side-caption"><strong>Fun fact:</strong> this smile came after the hardest hike I did in Hawaii. The mud on my shoes tells the real story.</div>
+<div class="about-side-caption"><strong>Fun fact:</strong> this smile came after the hardest hike I did in Hawaii, right after <a href="https://cdc2026.ieeecss.org/">CDC 2026</a>. The mud on my shoes tells the real story.</div>
 </div>
 
 My research focuses on **modeling**, **control**, **optimization**, and **machine learning** for **building energy systems**. This work is supported in part by an ASHRAE [Graduate Student Grant-in-Aid Award](https://www.ashrae.org/communities/student-zone/scholarships-and-grants/graduate-student-grant-in-aid-award-program).
