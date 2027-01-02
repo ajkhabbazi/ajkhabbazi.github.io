@@ -172,7 +172,7 @@
 
     <details class="research-project" id="project-homes">
       <summary>
-        <img src="{{ '/assets/img/research/homes-overview.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
+        <img src="{{ '/assets/img/research/homes-overview.gif' | relative_url }}" alt="" loading="lazy" data-zoomable>
         <span class="research-project-body">
           <span class="research-project-title">Home power control</span>
           <span class="research-project-result">Coordinated control cut peak current by up to 70% while keeping homes comfortable in nearly all scenarios.</span>
@@ -181,10 +181,8 @@
       </summary>
       <div class="research-project-detail">
         <p>Electric heating, water heating, and EV charging can overload 100&ndash;200 A panels, and upgrades cost <span class="text-nowrap"><span>$2k</span>&ndash;<span>$10k</span></span>. We built a simulation framework to compare control strategies across electrification scenarios.</p>
-        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/homes-overview.webp' | relative_url }}" alt="Overview of the work. A heat pump, a water heater and an EV charger share one electrical panel. Uncoordinated, the household current exceeds the panel limit; coordinated, it stays under it." loading="lazy" data-zoomable>
+        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/homes-overview.gif' | relative_url }}" alt="Overview of the work. A heat pump, a water heater and an EV charger share one electrical panel. Uncoordinated, the household current exceeds the panel limit; coordinated, it stays under it. Of four control strategies, controlling only the water heater or only the EV charger leaves the maximum current over 80% of the panel rating, while controlling the heat pump or all three devices keeps it within that limit." loading="lazy" data-zoomable>
         <p class="research-caption">Coordinated control keeps the heat pump, water heater and EV charger under the panel limit.</p>
-        <img class="research-figure research-figure--small z-depth-1" src="{{ '/assets/img/research/home-power.png' | relative_url }}" alt="Scatter plots of maximum household current against the panel limit under four control strategies" loading="lazy" data-zoomable>
-        <p class="research-caption">Maximum household current against the panel limit, for four control strategies.</p>
         <div class="publications">
           {% bibliography --group_by none --query @*[research=homes]* %}
         </div>
