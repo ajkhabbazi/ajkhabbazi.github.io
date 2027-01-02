@@ -134,7 +134,7 @@
 
     <details class="research-project" id="project-tpc">
       <summary>
-        <img src="{{ '/assets/img/research/tpc-overview.webp' | relative_url }}" alt="" loading="lazy" data-zoomable>
+        <img src="{{ '/assets/img/research/tpc-overview.gif' | relative_url }}" alt="" loading="lazy" data-zoomable>
         <span class="research-project-body">
           <span class="research-project-title">Data-driven predictive control</span>
           <span class="research-project-result">The lowest prediction error and failure rate of the predictors tested, especially with limited training data.</span>
@@ -143,10 +143,8 @@
       </summary>
       <div class="research-project-detail">
         <p>Data-driven predictive control can skip much of the modeling work, but its performance depends on how future behavior is predicted from data. We introduced a state-space predictor that connects this approach to established predictive control theory.</p>
-        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/tpc-overview.webp' | relative_url }}" alt="Overview of the work. Past inputs and outputs, arranged as a Hankel matrix, give a state-space predictor, which a predictive controller uses to plan inputs over a horizon." loading="lazy" data-zoomable>
+        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/tpc-overview.gif' | relative_url }}" alt="Overview of the work. Past inputs and outputs, arranged as a Hankel matrix, give a state-space predictor, which a predictive controller uses to plan inputs over a horizon. Against subspace, multistep, transient and fixed-length predictors, it had the lowest error on open-loop and closed-loop test data and the lowest failure rate and control cost, with the largest advantage at few training examples, tested from 10 to 80." loading="lazy" data-zoomable>
         <p class="research-caption">A predictor built from past data plans the control inputs over a horizon.</p>
-        <img class="research-figure z-depth-1" src="{{ '/assets/img/research/tpc.png' | relative_url }}" alt="Bar charts comparing prediction error, control failure rate, and control cost across predictors as training data grows" loading="lazy" data-zoomable>
-        <p class="research-caption">Prediction error, control failure rate, and cost as training data grows.</p>
         <div class="publications">
           {% bibliography --group_by none --query @*[research=tpc]* %}
         </div>
